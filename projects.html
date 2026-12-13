@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10100f" />
+    <meta name="description" content="Projects, animation studies and drawing practice by Lai Hong Ming." />
+    <title>Projects & Studies — Lai Hong Ming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="wordmark" href="index.html">PORTFOLIO</a>
+      <nav aria-label="Main navigation"><a href="index.html#work">Selected work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+      <a class="availability" href="index.html#contact"><i></i> 3D Animation</a>
+    </header>
+    <main class="detail-page wrap">
+      <a class="back-link" href="index.html#work">← Back to portfolio</a>
+      <div class="detail-heading"><span class="kicker">Portfolio / Project archive</span><h1>Projects & studies.</h1><p>A home for larger projects, animation practice and drawing exercises.</p></div>
+      <div class="archive-browser">
+        <nav class="category-list" aria-label="Portfolio categories">
+          <button class="category-trigger is-active" type="button" aria-pressed="true" aria-controls="large-projects-panel" data-panel="large-projects-panel"><span class="category-number">01</span><span class="category-slash">/</span><span class="category-name">Projects</span></button>
+          <button class="category-trigger" type="button" aria-pressed="false" aria-controls="small-studies-panel" data-panel="small-studies-panel"><span class="category-number">02</span><span class="category-slash">/</span><span class="category-name">Small Studies</span></button>
+          <button class="category-trigger" type="button" aria-pressed="false" aria-controls="drawing-practice-panel" data-panel="drawing-practice-panel"><span class="category-number">03</span><span class="category-slash">/</span><span class="category-name">Practice</span></button>
+        </nav>
+        <div class="category-content" aria-live="polite">
+          <section class="category-panel" id="large-projects-panel"><div class="category-project-grid">
+            <a class="mini-project ciara-mini" href="ciara-project.html"><span class="project-cover"><img src="assets/ciara-project-cover.png" alt="Ciara character pose" /><span class="cover-action">Open project detail ↗</span></span><span class="mini-detail"><small>PROJECT 1 · CHARACTER MODEL</small><strong>Character Model Display</strong><em>Model, rig, poses and a simple walking animation.</em><small class="mini-date">25 November 2025</small></span></a>
+            <a class="mini-project" href="food-stuck.html"><span class="project-cover"><img src="assets/food-stuck-poster.png" alt="Food Stuck! 3D animation poster" /><span class="cover-action">Open project detail ↗</span></span><span class="mini-detail"><small>PROJECT · 02</small><strong>Food Stuck!</strong><em>Two-minute 3D animation based on the production pipeline.</em></span></a>
+            <a class="mini-project" href="tv-ident.html"><span class="project-cover"><img src="assets/tv-ident.png" alt="TV Ident project preview" /><span class="cover-action">Open project detail ↗</span></span><span class="mini-detail"><small>PROJECT · 03</small><strong>TV Ident</strong><em>Develop a channel concept and create and animate 3D assets.</em></span></a>
+            <a class="mini-project" href="film-title-sequence.html"><span class="project-cover"><img src="assets/film-title-sequence.png" alt="Film title sequence for Chappie" /><span class="cover-action">Open project detail ↗</span></span><span class="mini-detail"><small>PROJECT · 04</small><strong>Film Title Sequence</strong><em>40-second title sequence based on the film Chappie.</em><small class="mini-date">May–June 2026</small></span></a>
+          </div></section>
+          <section class="category-panel" id="small-studies-panel" hidden><div class="category-project-grid">
+            <a class="mini-project" href="animation-practice.html"><span class="project-cover"><img src="assets/animation-practice.png" alt="Reverse 1999 animation practice scene" /><span class="cover-action">Open project detail ↗</span></span><span class="mini-detail"><small>ANIMATION PRACTICE · 05</small><strong>Animation Practice</strong><em>Animation exercises using models created by others.</em></span></a>
+            <a class="mini-project" href="animation-practice-2.html"><span class="project-cover"><img src="assets/animation-practice-2.png" alt="Ciara character animation practice" /><span class="cover-action">Open project detail ↗</span></span><span class="mini-detail"><small>ANIMATION PRACTICE · 06</small><strong>Animation Practice 2</strong><em>Further animation exercises using models created by others.</em></span></a>
+          </div></section>
+          <section class="category-panel" id="drawing-practice-panel" hidden><div class="drawing-empty-state">I haven’t added any drawings yet.</div></section>
+        </div>
+      </div>
+      <div class="next-project"><span>Curated by Lai Hong Ming · 3D Animation</span></div>
+    </main>
+    <footer class="site-footer wrap"><a class="wordmark" href="index.html">PORTFOLIO</a><span>Designed & animated with intention.</span><span>© 2026 Lai Hong Ming</span></footer>
+    <script src="script.js"></script>
+  </body>
+</html>
