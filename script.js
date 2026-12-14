@@ -72,9 +72,10 @@ document.querySelector(".page-back")?.addEventListener("click", () => {
   else window.location.href = fallback;
 });
 
-document.querySelectorAll(".copy-email").forEach((button) => {
+document.querySelectorAll(".copy-email, .copy-contact").forEach((button) => {
   button.addEventListener("click", async () => {
     const email = button.dataset.copy;
+    const originalLabel = button.textContent;
     try {
       await navigator.clipboard.writeText(email);
       button.textContent = "Copied";
@@ -90,7 +91,7 @@ document.querySelectorAll(".copy-email").forEach((button) => {
       field.remove();
       button.textContent = copied ? "Copied" : "Copy failed";
     }
-    window.setTimeout(() => { button.textContent = "Copy"; }, 1600);
+    window.setTimeout(() => { button.textContent = originalLabel; }, 1600);
   });
 });
 
