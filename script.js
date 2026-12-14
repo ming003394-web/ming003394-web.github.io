@@ -162,6 +162,39 @@ resumeDialog?.addEventListener("click", (event) => {
   if (event.target === resumeDialog) resumeDialog.close();
 });
 
+// Open linked project images in an accessible in-page lightbox.
+const imageLightbox = document.createElement("dialog");
+imageLightbox.className = "image-lightbox";
+imageLightbox.setAttribute("aria-label", "Image preview");
+imageLightbox.innerHTML = '<button class="image-lightbox-close" type="button" aria-label="Close image preview">×</button><img alt=""><p class="image-lightbox-caption"></p>';
+document.body.appendChild(imageLightbox);
+const lightboxImage = imageLightbox.querySelector("img");
+const lightboxCaption = imageLightbox.querySelector(".image-lightbox-caption");
+let lightboxScrollPosition = { x: 0, y: 0 };
+const restoreLightboxScroll = () => {
+  window.scrollTo({ left: lightboxScrollPosition.x, top: lightboxScrollPosition.y, behavior: "instant" });
+};
+imageLightbox.querySelector(".image-lightbox-close").addEventListener("click", () => imageLightbox.close());
+imageLightbox.addEventListener("click", (event) => {
+  if (event.target === imageLightbox) imageLightbox.close();
+});
+imageLightbox.addEventListener("close", restoreLightboxScroll);
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link || !link.querySelector("img")) return;
+  const href = link.getAttribute("href");
+  if (!/\.(?:avif|gif|jpe?g|png|webp|svg)(?:$|[?#])/i.test(href)) return;
+  event.preventDefault();
+  const thumbnail = link.querySelector("img");
+  lightboxImage.src = link.href;
+  lightboxImage.alt = thumbnail.alt || "Expanded project image";
+  lightboxCaption.textContent = thumbnail.alt || "";
+  lightboxScrollPosition = { x: window.scrollX, y: window.scrollY };
+  imageLightbox.showModal();
+  restoreLightboxScroll();
+  requestAnimationFrame(restoreLightboxScroll);
+});
+
 // Keep category navigation fixed while swapping only the project panel.
 document.querySelectorAll(".category-trigger").forEach((trigger) => {
   trigger.addEventListener("click", () => {
