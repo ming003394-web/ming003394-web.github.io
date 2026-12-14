@@ -3,6 +3,26 @@
 
 /* Personal portfolio additions */
 .project-art.art-one{background:#b7daf0}
+
+/* Small Study 05: body mechanics animation */
+.body-mechanics-page{font-size:16px}
+.body-mechanics-page .back-link,.body-mechanics-page .kicker,.body-mechanics-page .tv-youtube-link{font-size:12px}
+.body-mechanics-page .detail-heading h1{font-size:clamp(54px,9.4vw,112px)}
+.body-mechanics-page .detail-heading p,.body-mechanics-page .project-overview>p{font-size:16px}
+.body-mechanics-page .project-overview h2{font-size:clamp(38px,4.5vw,58px)}
+.body-mechanics-page .project-overview>.project-completed{font-size:11px}
+.body-mechanics-page .project-summary li{font-size:10px}
+.mechanics-model-credit{margin-top:18px!important;color:var(--muted)!important;font-size:13px!important}
+.mechanics-model-credit a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.mechanics-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mechanics-video-grid .video-card figcaption a{color:var(--muted);text-decoration:none;transition:color .2s}
+.mechanics-video-grid .video-card figcaption a:hover{color:var(--accent)}
+.mechanics-process{padding-top:88px}
+.mechanics-workflow .tv-process-card{min-height:132px}
+.mechanics-reflection h3{font-size:15px;margin:0 0 8px}
+.mechanics-reflection h3:not(:first-child){margin-top:24px}
+.mechanics-reflection p{margin:0}
+@media(max-width:700px){.body-mechanics-page .detail-heading h1{font-size:clamp(48px,13vw,78px)}.body-mechanics-page .detail-heading p,.body-mechanics-page .project-overview>p{font-size:14px}.body-mechanics-page .project-overview h2{font-size:38px}.mechanics-video-grid{grid-template-columns:1fr}.mechanics-process{padding-top:60px}.mechanics-workflow{grid-template-columns:1fr}.mechanics-workflow .tv-process-card{min-height:0}}
 .project-art.art-one:before,.project-art.art-one:after{display:none}
 .project-art.art-one>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .about-content{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:36px;align-items:end}
