@@ -13,6 +13,24 @@
 .body-mechanics-page .project-overview>.project-completed{font-size:11px}
 .body-mechanics-page .project-summary li{font-size:10px}
 .mechanics-model-credit{margin-top:18px!important;color:var(--muted)!important;font-size:13px!important}
+.mechanics-software-strip{margin-top:-38px}
+.study-six-software{margin-top:-35px}
+.study-six-software .software-wordmark{padding:5px 10px}
+.study-six-software .software-wordmark img{width:128px;height:34px;object-fit:cover;filter:invert(1);mix-blend-mode:screen}
+.study-six-page .project-overview>p{max-width:620px}
+.study-six-video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.study-six-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.study-six-video-grid{grid-template-columns:1fr}}
+.food-software-strip{margin-top:-38px}
+.food-final-video{max-width:1000px}
+.food-credit-note{display:block;margin-top:8px;color:#77766f;font:10px/1.7 var(--mono)}
+.food-process-section{padding-top:82px}
+.food-reflection{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;padding:88px 0;border-top:1px solid var(--line)}
+.food-reflection h2{margin:0;font:clamp(32px,4vw,48px)/1.05 Georgia,serif;letter-spacing:-.06em}
+.food-reflection h3{font-size:15px;margin:0 0 8px}
+.food-reflection h3:not(:first-child){margin-top:24px}
+.food-reflection p{margin:0;color:#aaa9a1;font-size:13px;line-height:1.9}
+@media(max-width:700px){.food-process-section{padding-top:60px}.food-reflection{grid-template-columns:1fr;gap:22px;padding:62px 0}}
 .mechanics-model-credit a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
 .mechanics-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .mechanics-video-grid .video-card figcaption a{color:var(--muted);text-decoration:none;transition:color .2s}
@@ -183,9 +201,14 @@
 
 /* Main-page back-to-top control */
 .back-to-top{position:fixed;z-index:8;right:28px;bottom:28px;width:52px;height:52px;border:1px solid #55534c;border-radius:50%;background:rgba(16,16,15,.88);backdrop-filter:blur(10px);color:var(--accent);font:26px/1 var(--sans);cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s,background .2s}
+.page-float-controls{position:fixed;z-index:8;right:28px;bottom:28px;display:flex;gap:10px}
+.page-float-controls .back-to-top{position:static}
+.page-back{width:52px;height:52px;border:1px solid #55534c;border-radius:50%;background:rgba(16,16,15,.88);backdrop-filter:blur(10px);color:var(--accent);font:23px/1 var(--sans);cursor:pointer;display:grid;place-items:center;transition:transform .2s,border-color .2s,background .2s}
+.page-back:hover{transform:translateY(-4px);border-color:var(--accent);background:#201a17}
+.page-back:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .back-to-top:hover{transform:translateY(-4px);border-color:var(--accent);background:#201a17}
 .back-to-top:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media(max-width:700px){.back-to-top{right:17px;bottom:18px;width:46px;height:46px}}
+@media(max-width:700px){.back-to-top{right:17px;bottom:18px;width:46px;height:46px}.page-float-controls{right:17px;bottom:18px;gap:8px}.page-back{width:46px;height:46px}}
 
 /* Clear frames around the category rail and its selected project panel */
 .category-list{border:1px solid #44423c;padding:8px;gap:0}

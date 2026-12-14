@@ -65,6 +65,13 @@ backToTop?.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 });
 
+document.querySelector(".page-back")?.addEventListener("click", () => {
+  const fallback = document.querySelector(".page-back")?.dataset.fallback || "projects.html";
+  const cameFromThisSite = document.referrer && new URL(document.referrer).origin === window.location.origin;
+  if (cameFromThisSite && window.history.length > 1) window.history.back();
+  else window.location.href = fallback;
+});
+
 document.querySelectorAll(".copy-email").forEach((button) => {
   button.addEventListener("click", async () => {
     const email = button.dataset.copy;
