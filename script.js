@@ -97,6 +97,10 @@ document.querySelectorAll(".copy-email, .copy-contact").forEach((button) => {
 
 const resumeDialog = document.querySelector(".resume-dialog");
 const resumeImage = resumeDialog?.querySelector("img");
+let resumeScrollPosition = { x: 0, y: 0 };
+const restoreResumeScroll = () => {
+  window.scrollTo({ left: resumeScrollPosition.x, top: resumeScrollPosition.y, behavior: "instant" });
+};
 let resumeZoom = 1;
 let resumePanY = 0;
 let resumeDragging = false;
@@ -114,8 +118,11 @@ const setResumeZoom = (zoom) => {
 document.querySelector(".resume-link")?.addEventListener("click", (event) => {
   if (!resumeDialog?.showModal) return;
   event.preventDefault();
+  resumeScrollPosition = { x: window.scrollX, y: window.scrollY };
   setResumeZoom(1);
   resumeDialog.showModal();
+  restoreResumeScroll();
+  requestAnimationFrame(restoreResumeScroll);
 });
 resumeImage?.addEventListener("click", (event) => {
   if (resumeDragMoved) {
@@ -160,8 +167,12 @@ resumeDialog?.querySelector(".resume-dialog-close")?.addEventListener("click", (
   resumeDialog.close();
 });
 resumeDialog?.addEventListener("click", (event) => {
-  if (event.target === resumeDialog) resumeDialog.close();
+  if (!event.target.closest("img, .resume-dialog-close, .resume-download")) {
+    setResumeZoom(1);
+    resumeDialog.close();
+  }
 });
+resumeDialog?.addEventListener("close", restoreResumeScroll);
 
 // Open linked project images in an accessible in-page lightbox.
 const imageLightbox = document.createElement("dialog");
@@ -177,7 +188,7 @@ const restoreLightboxScroll = () => {
 };
 imageLightbox.querySelector(".image-lightbox-close").addEventListener("click", () => imageLightbox.close());
 imageLightbox.addEventListener("click", (event) => {
-  if (event.target === imageLightbox) imageLightbox.close();
+  if (!event.target.closest("img, .image-lightbox-close")) imageLightbox.close();
 });
 imageLightbox.addEventListener("close", restoreLightboxScroll);
 document.addEventListener("click", (event) => {

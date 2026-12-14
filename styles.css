@@ -507,7 +507,6 @@
 .resume-dialog-close:hover,.resume-dialog-close:focus-visible{border-color:var(--accent);color:var(--accent)}
 .home-page .copy-email{border:1px solid #514f48;border-radius:999px;background:transparent;color:var(--muted);padding:8px 13px;font:11px var(--mono);letter-spacing:.06em;cursor:pointer;transition:color .2s,border-color .2s}
 .home-page .copy-email:hover,.home-page .copy-email:focus-visible{color:var(--ink);border-color:var(--accent)}
-.home-page .socials{margin-top:22px}
 .home-page .socials .resume-link{color:var(--ink)}
 @media(max-width:700px){.home-page .more-label{font-size:12px}.home-page .contact-link,.home-page .resume-link{font-size:20px}}
 .home-page .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 22px}
